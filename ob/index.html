@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreib dem OB – Mauerpfeiffer</title>
+<meta name="description" content="Schreib dem Oberbürgermeister, was die Clubnächte im Mauerpfeiffer für dich sind.">
+<style>
+/* VOICE: ernst, entschlossen, solidarisch – Clubplakat, kein Behördenformular
+   IDEA: die Statement-Kacheln des Instagram-Posts, weitergedreht zum Brief, den jede:r selbst unterschreibt
+   PICTURE: der Brief selbst wächst live in einer grauen Nebel-Kachel, während man tippt
+   COLOUR and TYPE: Clubschwarz, Nebelgrau, Weiß; ein warmes Lichtkegel-Beige als einziger Akzent; Roboto Condensed 900
+   LAYOUT: Titel, dann Formular und Live-Brief nebeneinander (ab 900px), auf dem Handy untereinander */
+@font-face{font-family:"Roboto Condensed";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/roboto-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/roboto-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-weight:900;font-style:normal;font-display:swap;src:url(../fonts/roboto-condensed-latin-900-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0b0d10;--card:rgba(120,120,122,.42);--ink:#fff;--mute:#c9c7c2;--light:#e9dcc4;--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Roboto Condensed",Arial Narrow,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(ellipse 60% 70% at 55% 55%,#8a8273 0%,#3b3935 38%,var(--bg) 75%);padding-bottom:clamp(36px,5vw,72px)}
+.logo{display:block;margin:0 auto 26px;width:44px;height:44px}
+.tile{background:var(--card);border-radius:10px;padding:clamp(22px,4vw,48px)}
+.kicker{font-weight:700;font-size:15px;margin:0 0 10px;color:var(--mute)}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,9vw,96px);line-height:.95;margin:0 0 18px;text-wrap:balance}
+.lead{font-weight:700;text-transform:uppercase;font-size:clamp(20px,3vw,30px);line-height:1.1;margin:0;max-width:22em}
+.steps{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0;padding:0;list-style:none;font-size:16px;color:var(--mute)}
+.steps b{color:var(--ink)}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 40 40" aria-label="Mauerpfeiffer"><path d="M5 6v28L35 6v28L5 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <div class="tile">
+      <p class="kicker">Vergnügungssteuer · Nachforderung für fünf Jahre</p>
+      <h1>Schreib dem OB.</h1>
+      <p class="lead">Erzähl ihm, was unsere Clubnächte für dich sind. In deinen eigenen Worten.</p>
+      <ul class="steps">
+        <li><b>1</b> Name und Wohnort eintragen</li>
+        <li><b>2</b> Den angefangenen Satz weiterschreiben</li>
+        <li><b>3</b> Mail öffnen und absenden</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.letter{position:sticky;top:20px}}
+form{display:grid;gap:18px}
+.row{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:520px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font-size:16px;line-height:1.45;font-family:inherit;color:var(--ink);background:#16191d;border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px}
+textarea{min-height:160px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-top:6px}
+.count.ok{color:var(--light)}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.letter{background:var(--card);border-radius:10px;padding:clamp(20px,3vw,36px)}
+.letter h2{font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px}
+.meta{font-size:14px;color:var(--mute);margin:0 0 16px;overflow-wrap:anywhere}
+#out{-webkit-user-select:text;user-select:text;white-space:pre-wrap;background:#f4f1ea;color:#16181b;border-radius:6px;padding:clamp(16px,3vw,28px);font:16px/1.55 Georgia,"Times New Roman",serif;margin:0 0 18px;min-height:240px}
+#out mark{background:#e9dcc4;color:inherit;border-radius:2px;padding:0 2px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 16px;border-radius:8px;font-weight:700;font-size:16px;font-family:inherit;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
+.btn.main{background:var(--ink);color:#0b0d10;grid-column:1/-1}
+.btn.ghost{background:transparent;color:var(--ink)}
+.locked .btn.send{opacity:.4;pointer-events:none}
+.sub{font-size:14px;color:var(--mute);margin:16px 0 8px}
+#status{font-size:15px;color:var(--light);min-height:1.5em;margin:12px 0 0}
+.addr{font-size:14px;color:var(--mute);margin:14px 0 0}
+.addr b{color:var(--ink);font-weight:700}
+</style>
+<main class="band">
+  <div class="wrap grid">
+    <form id="f" novalidate>
+      <div class="row">
+        <div><label for="name">Vor- und Nachname</label><input id="name" autocomplete="name" required></div>
+        <div><label for="ort">Wohnort <small>(PLZ und Ort)</small></label><input id="ort" autocomplete="address-level2" placeholder="66111 Saarbrücken" required></div>
+      </div>
+      <div class="row">
+        <div><label for="seit">Gast im Mauerpfeiffer seit</label>
+          <select id="seit"><option value="">bitte wählen</option></select></div>
+        <div><label for="oft">Wie oft ungefähr?</label>
+          <select id="oft"><option value="">bitte wählen</option><option>mehrmals im Monat</option><option>etwa einmal im Monat</option><option>ein paar Mal im Jahr</option><option>zu besonderen Bookings</option></select></div>
+      </div>
+      <div>
+        <label for="eigen">Deine Worte <small>(schreib den Satz einfach weiter)</small></label>
+        <textarea id="eigen" required></textarea>
+        <div class="count" id="count"></div>
+      </div>
+      <div>
+        <label for="mail">Deine Mailadresse <small>(optional, steht dann unter dem Brief)</small></label>
+        <input id="mail" type="email" autocomplete="email">
+      </div>
+      <p class="hint">Diese Seite speichert und versendet nichts. Die Mail geht aus deinem eigenen Postfach an die Stadt.</p>
+    </form>
+
+    <section class="letter locked" id="letter" aria-live="polite">
+      <h2>Dein Brief</h2>
+      <p class="meta" id="meta"></p>
+      <div id="out"></div>
+      <div class="acts">
+        <a class="btn main send" id="mailto" href="#">In Mail-App öffnen</a>
+        <a class="btn ghost send" id="gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+        <a class="btn ghost send" id="outlook" href="#" target="_blank" rel="noopener">Outlook</a>
+      </div>
+      <p class="sub">Öffnet sich nichts, oder nutzt du GMX, web.de, iCloud? Dann so:</p>
+      <div class="acts">
+        <button class="btn ghost" id="cAddr" type="button">Adresse kopieren</button>
+        <button class="btn ghost" id="cSubj" type="button">Betreff kopieren</button>
+        <button class="btn ghost send" id="cText" type="button">Brief kopieren</button>
+      </div>
+      <p id="status"></p>
+      <p class="addr">Mail an <b>oberbuergermeister@saarbruecken.de</b><br>Lieber per Post: Landeshauptstadt Saarbrücken, Oberbürgermeister Uwe Conradt, Rathausplatz 1, 66111 Saarbrücken</p>
+    </section>
+  </div>
+</main>
+
+<style>
+footer{text-align:center;padding:36px 16px 48px;color:var(--mute);font-size:14px}
+.word{font-weight:400;letter-spacing:.28em;font-size:22px;color:var(--ink);margin:0 0 6px}
+</style>
+<footer>
+  <p class="word">MAUERPFEIFFER</p>
+  <p>Für einen Ort, den Saarbrücken braucht.</p>
+  <p><a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></p>
+</footer>
+
+<script>
+{
+const TO='oberbuergermeister@saarbruecken.de';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NEED=60;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const year=new Date().getFullYear();
+$('seit').insertAdjacentHTML('beforeend',Array.from({length:12},(_,i)=>year-i).map(y=>`<option>${y}</option>`).join('')+'<option value="lange">noch länger</option>');
+
+/* Bei jedem Öffnen wird eine neue Kombination gezogen */
+const T={
+  subject:pick([
+    'Clubnächte im Mauerpfeiffer sind Musikveranstaltungen',
+    'Bitte um Verzicht auf die Nachforderung beim Mauerpfeiffer',
+    'Der Mauerpfeiffer und die Vergnügungssteuer der vergangenen Jahre',
+    'Warum der Mauerpfeiffer für mich ein Musikort ist',
+    'Nachforderung der Vergnügungssteuer – ein Brief von einem Gast'
+  ]),
+  head:pick([
+    'Sehr geehrter Herr Oberbürgermeister Conradt,',
+    'Sehr geehrter Herr Conradt,',
+    'Sehr geehrter Herr Oberbürgermeister,',
+    'Guten Tag Herr Conradt,'
+  ]),
+  open:pick([
+    'ich schreibe Ihnen als Gast des Mauerpfeiffer, weil mich die Nachforderung der Vergnügungssteuer für die vergangenen Jahre beschäftigt.',
+    'mit Sorge habe ich erfahren, dass die Stadt vom Mauerpfeiffer die Vergnügungssteuer für die vergangenen Jahre nachfordern will.',
+    'ich wende mich an Sie wegen der geplanten Steuernachforderung gegenüber dem Mauerpfeiffer.',
+    'der Mauerpfeiffer ruft dazu auf, Ihnen zu schreiben, und das tue ich gern, denn mir liegt dieser Ort am Herzen.',
+    'ich möchte Ihnen kurz schildern, wie ich die Abende im Mauerpfeiffer erlebe, weil gerade über ihre steuerliche Einordnung entschieden wird.'
+  ]),
+  core:pick([
+    'Ich erlebe die Abende dort als kuratierte Musikveranstaltungen. Ich komme wegen der Künstlerinnen und Künstler und wegen ihres Sounds. Dass dazu getanzt wird, macht daraus für mich keinen Tanzabend, so wie ein Konzert nicht zur Tanzveranstaltung wird, weil das Publikum mitgeht.',
+    'Für mich steht dort die Musik im Mittelpunkt. Die Line-ups sind ausgewählt, die Acts werden wegen ihrer Musik gebucht, und genau dafür komme ich. Das ist für mich eher ein Konzert als ein Tanzabend, auch wenn dabei getanzt wird.',
+    'Was ich dort erlebe, hat Konzertcharakter: ausgewählte Künstlerinnen und Künstler, ein bewusst gestalteter Abend, Musik als Grund zu kommen. Dass Menschen dazu tanzen, ändert daran für mich nichts.',
+    'Ich schaue vorher, wer spielt, und entscheide danach, ob ich komme. So gehe ich auch zu Konzerten. Tanzen gehört für mich dazu, aber der Grund für den Abend ist die Musik.'
+  ]),
+  close:pick([
+    'Der Stadtrat hat mit der Abschaffung der Steuer ab 2027 ein wichtiges Zeichen gesetzt. Ich bitte Sie, sich dafür einzusetzen, dass die Veranstaltungen des Mauerpfeiffer als Musikveranstaltungen bewertet werden und auf die Nachforderung für die vergangenen Jahre verzichtet wird.',
+    'Ich bitte Sie herzlich, sich dafür einzusetzen, dass auf die Nachforderung verzichtet wird. Es wäre schade, wenn ein Ort, den Saarbrücken braucht, an einer Steuer für die Jahre scheitert, die die Stadt selbst gerade abgeschafft hat.',
+    'Die Abschaffung der Vergnügungssteuer ab 2027 habe ich sehr begrüßt. Umso mehr bitte ich Sie, auch für die vergangenen Jahre eine Lösung zu finden, die den Mauerpfeiffer nicht in seiner Existenz gefährdet.',
+    'Bitte setzen Sie sich dafür ein, dass der Mauerpfeiffer nicht für Jahre zahlen muss, in denen die Steuer nie eingefordert wurde. Dieser Ort ist für viele Menschen in Saarbrücken wichtig, auch für mich.'
+  ]),
+  bye:pick(['Mit freundlichen Grüßen','Viele Grüße','Mit besten Grüßen','Freundliche Grüße'])
+};
+const START=pick([
+  'Zuletzt war ich im Mauerpfeiffer wegen ',
+  'Für mich ist ein Abend im Mauerpfeiffer ',
+  'Ich komme in den Mauerpfeiffer, weil ',
+  'Ein Abend, der mir besonders in Erinnerung geblieben ist: ',
+  'Was den Mauerpfeiffer für mich von einer Disco unterscheidet: ',
+  'Ohne den Mauerpfeiffer würde mir in Saarbrücken ',
+  'Das erste Mal im Mauerpfeiffer war ich, als '
+]);
+$('eigen').value=START;
+
+const val=id=>$(id).value.trim();
+function added(){
+  const t=$('eigen').value;
+  return t.startsWith(START)?t.length-START.length:t.trim().length;
+}
+function intro(){
+  const s=val('seit'),o=val('oft');
+  const since=s==='lange'?'seit vielen Jahren':s?`seit ${s}`:'';
+  if(since&&o) return ` Ich bin ${since} Gast im Mauerpfeiffer, ${o}.`;
+  if(since) return ` Ich bin ${since} Gast im Mauerpfeiffer.`;
+  if(o) return ` Ich bin ${o} Gast im Mauerpfeiffer.`;
+  return '';
+}
+const sign=()=>[T.bye,val('name'),val('ort'),val('mail')].filter(Boolean).join('\n');
+function body(){return [T.head,T.open+intro(),val('eigen'),T.core,T.close,sign()].join('\n\n')}
+const ok=()=>val('name')&&val('ort')&&added()>=NEED;
+
+function render(){
+  const mark=t=>`<mark>${esc(t)}</mark>`;
+  const own=added()>0?esc(val('eigen')):mark(START+'…');
+  $('out').innerHTML=[esc(T.head),esc(T.open+intro()),own,esc(T.core),esc(T.close),
+    esc(T.bye)+'\n'+(val('name')?esc(val('name')):mark('Dein Name'))+'\n'+(val('ort')?esc(val('ort')):mark('Dein Wohnort'))+(val('mail')?'\n'+esc(val('mail')):'')].join('\n\n');
+  $('meta').textContent='An: '+TO+'  ·  Betreff: '+T.subject;
+  const left=NEED-added();
+  $('count').textContent=left>0?`Noch ${left} Zeichen`:'Stark. Genau das zählt.';
+  $('count').classList.toggle('ok',left<=0);
+  const ready=ok();
+  $('letter').classList.toggle('locked',!ready);
+  const s=encodeURIComponent(T.subject),b=encodeURIComponent(body()),to=encodeURIComponent(TO);
+  $('mailto').href=ready?`mailto:${TO}?subject=${s}&body=${b}`:'#';
+  $('gmail').href=ready?`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${s}&body=${b}`:'#';
+  $('outlook').href=ready?`https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${s}&body=${b}`:'#';
+  $('status').textContent=ready?'':(!val('name')||!val('ort')?'Name und Wohnort fehlen noch.':'Schreib den Satz noch ein Stück weiter.');
+}
+
+try{const d=JSON.parse(localStorage.getItem('mp-brief')||'{}');for(const k of ['name','ort','seit','oft','mail']) if(d[k]) $(k).value=d[k];}catch(e){}
+function save(){try{const d={};for(const k of ['name','ort','seit','oft','mail']) d[k]=$(k).value;localStorage.setItem('mp-brief',JSON.stringify(d));}catch(e){}}
+
+$('f').addEventListener('input',()=>{render();save()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('eigen').addEventListener('focus',()=>{const t=$('eigen');if(t.value===START)t.setSelectionRange(START.length,START.length)});
+
+async function copy(text,msg){
+  try{await navigator.clipboard.writeText(text);$('status').textContent=msg;return}catch(e){}
+  /* Fallback für iPhone/iPad und eingebettete Fenster */
+  try{
+    const t=document.createElement('textarea');
+    t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(t);t.focus();t.setSelectionRange(0,text.length);
+    const done=document.execCommand('copy');t.remove();
+    if(done){$('status').textContent=msg;return}
+  }catch(e){}
+  $('status').textContent='Kopieren ging hier nicht. Halte den Finger auf den Brief, um ihn zu markieren und zu kopieren.';
+}
+$('cAddr').addEventListener('click',()=>copy(TO,'Adresse kopiert. Jetzt Betreff und Brief kopieren.'));
+$('cSubj').addEventListener('click',()=>copy(T.subject,'Betreff kopiert.'));
+$('cText').addEventListener('click',()=>copy(body(),'Brief kopiert. In eine neue Mail an '+TO+' einfügen und absenden.'));
+for(const id of ['mailto','gmail','outlook']) $(id).addEventListener('click',e=>{
+  if(!ok()){e.preventDefault();return}
+  $('status').textContent='Öffnet sich nichts? Dann nimm die Kopier-Knöpfe darunter.';
+});
+render();
+}
+</script>
+</body>
+</html>
