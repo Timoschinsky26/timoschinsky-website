@@ -28,11 +28,31 @@
     }).join('') + '</ul>';
     var n = gigs[0];
     document.getElementById('next-gig').innerHTML = 'Nächster Gig: <b>' + wd.format(n.d) + ' ' + dm.format(n.d) + ', ' + esc(n.venue) + ', ' + esc(n.city) + '</b>';
+
+    // Termine als MusicEvent-Schema für Google
+    var MP = { '@type': 'Place', name: 'Mauerpfeiffer', address: { '@type': 'PostalAddress', streetAddress: 'Lebacher Str. 1-7a', postalCode: '66113', addressLocality: 'Saarbrücken', addressRegion: 'Saarland', addressCountry: 'DE' } };
+    var events = gigs.map(function (g) {
+      var ev = {
+        '@type': 'MusicEvent',
+        name: (g.event ? g.event.split(' · ')[0] + ' · ' : '') + g.venue,
+        startDate: g.date,
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: g.venue === 'Mauerpfeiffer' ? MP : { '@type': 'Place', name: g.venue, address: { '@type': 'PostalAddress', addressLocality: g.city, addressCountry: 'DE' } },
+        performer: { '@id': 'https://timoschinsky.de/#timoschinsky' }
+      };
+      if (g.url) ev.url = g.url;
+      return ev;
+    });
+    var ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': events });
+    document.head.appendChild(ld);
   }
 
   // SoundCloud erst nach Klick laden (Datenschutz)
   document.querySelectorAll('.embed').forEach(function (el) {
-    el.innerHTML = '<div><button class="btn btn-ghost" type="button">▶ Set laden</button><small>Beim Laden werden Daten an SoundCloud übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</small></div>';
+    el.innerHTML = '<div><button class="btn btn-ghost" type="button"><span aria-hidden="true">▶</span> Set laden</button><small>Beim Laden werden Daten an SoundCloud übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</small></div>';
     el.querySelector('button').addEventListener('click', function () {
       var src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(el.dataset.src) + '&color=%23154da0&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false';
       el.innerHTML = '<iframe title="SoundCloud-Player" allow="autoplay" src="' + src + '"></iframe>';
@@ -47,19 +67,33 @@
   var ok = document.getElementById('f-ok');
   var btn = document.getElementById('f-submit');
   var sending = false;
-  form.addEventListener('input', function () { err.textContent = ''; });
+  form.addEventListener('input', function (e) {
+    err.textContent = '';
+    if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
+  });
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (sending) return;
     var f = form.elements;
     var name = f['fi-sender-fullName'], mail = f['fi-sender-email'];
     name.value = name.value.replace(/[\u2018\u2019]/g, "'").replace(/[^\p{L}\p{N} .'_-]/gu, ' ').replace(/\s+/g, ' ').trim();
-    if (!name.value || !mail.value.trim() || !f['fi-text-organization'].value.trim() || !f['fi-text-message'].value.trim()) {
-      err.textContent = 'Bitte Name, E-Mail, Club und Nachricht ausfüllen.';
+    // Pflichtfelder prüfen, fehlerhafte Felder markieren, erstes fokussieren
+    var required = [[name, 'Name'], [mail, 'E-Mail'], [f['fi-text-organization'], 'Club'], [f['fi-text-message'], 'Nachricht']];
+    var missing = required.filter(function (r) { return !r[0].value.trim(); });
+    required.forEach(function (r) { r[0].removeAttribute('aria-invalid'); });
+    if (missing.length) {
+      missing.forEach(function (r) { r[0].setAttribute('aria-invalid', 'true'); });
+      err.textContent = 'Bitte noch ausfüllen: ' + missing.map(function (r) { return r[1]; }).join(', ') + '.';
+      missing[0][0].focus();
       return;
     }
-    if (!mail.checkValidity()) { err.textContent = 'Bitte eine gültige E-Mail-Adresse eingeben.'; return; }
-    sending = true; btn.disabled = true; btn.textContent = 'Wird gesendet …'; ok.textContent = ''; err.textContent = '';
+    if (!mail.checkValidity()) {
+      mail.setAttribute('aria-invalid', 'true');
+      err.textContent = 'Bitte eine gültige E-Mail-Adresse eingeben, z. B. name@club.de.';
+      mail.focus();
+      return;
+    }
+    sending = true; btn.disabled = true; btn.textContent = 'Wird gesendet…'; ok.textContent = ''; err.textContent = '';
     try {
       var forminit = new Forminit();
       var res = await forminit.submit(FORM_ID, new FormData(form));

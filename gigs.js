@@ -5,4 +5,6 @@ window.GIGS = [
   { date: "2026-12-12", venue: "Mauerpfeiffer", city: "Saarbrücken", event: "Back2Back all night long · b2b Kerstin. (Schuppen)", url: "https://mauerpfeiffer.de/events/back-2-back-all-night-long/" },
   { date: "2026-12-26", venue: "Mauerpfeiffer", city: "Saarbrücken", event: "Basspalast" },
   { date: "2026-12-31", venue: "Mauerpfeiffer", city: "Saarbrücken", event: "Raketenparty" },
+  { date: "2027-01-09", venue: "Mauerpfeiffer", city: "Saarbrücken" },
+  { date: "2027-01-16", venue: "Mauerpfeiffer", city: "Saarbrücken" },
 ];
