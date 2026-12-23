@@ -41,6 +41,9 @@
         location: g.venue === 'Mauerpfeiffer' ? MP : { '@type': 'Place', name: g.venue, address: { '@type': 'PostalAddress', addressLocality: g.city, addressCountry: 'DE' } },
         performer: { '@id': 'https://timoschinsky.de/#timoschinsky' }
       };
+      ev.description = 'Timoschinsky live: ' + (g.event ? g.event + ', ' : '') + g.venue + ' ' + g.city + ', ' + dm.format(g.d) + '.';
+      ev.image = ['https://timoschinsky.de/img/og.jpg'];
+      if (g.venue === 'Mauerpfeiffer') ev.organizer = { '@type': 'Organization', name: 'Mauerpfeiffer', url: 'https://mauerpfeiffer.de/' };
       if (g.url) ev.url = g.url;
       return ev;
     });
